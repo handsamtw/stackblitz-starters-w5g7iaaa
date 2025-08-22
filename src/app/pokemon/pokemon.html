@@ -1,0 +1,14 @@
+<section class="page">
+<h1>Choose Your Starter Pokemon</h1>
+
+<div *ngIf="loading()">Loading…</div>
+<div *ngIf="error()">{{ error() }}</div>
+
+<div class="cards">
+  <app-pokemon-card
+    *ngFor="let p of pokemons()"
+    [pokemon]="p"
+    (selected)="onCardSelected($event)">
+  </app-pokemon-card>
+</div>
+</section>

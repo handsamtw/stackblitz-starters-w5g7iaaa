@@ -1,0 +1,14 @@
+<article class="pokemon-card" (click)="onSelect()" role="button" tabindex="0">
+<img class="sprite" [src]="spriteUrl(pokemon())" [alt]="pokemon().name" />
+<h2 class="name">{{ pokemon().name | titlecase }}</h2>
+
+<ul class="meta">
+  <li><strong>ID:</strong> {{ pokemon().id }}</li>
+  <li>
+  <strong>Types:</strong>
+  <span *ngFor="let t of pokemon().types; let i = index">
+    {{ t.type.name }}<span *ngIf="i < pokemon().types.length - 1">, </span>
+  </span>
+</li>
+</ul>
+</article>
